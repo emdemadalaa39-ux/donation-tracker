@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الحمد لله | متابعة التبرعات</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-start: #eef7f1;
+      --bg-end: #d7ece0;
+      --forest-green: #1b4d3e;
+      --forest-dark: #13382d;
+      --gold-light: #f7d774;
+      --gold-mid: #e6b83e;
+      --gold-dark: #c89226;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(155deg, #eef7f1 0%, #e4f2ea 45%, #d7ece0 100%);
+      color: var(--forest-green);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .gold-hero-text {
+      background: linear-gradient(180deg, #fae084 0%, #e6b83e 50%, #c89226 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 0px #1b4d3e) drop-shadow(0 8px 18px rgba(27, 77, 62, 0.18));
+      -webkit-text-stroke: 2px #1b4d3e;
+      paint-order: stroke fill;
+      line-height: 1.05;
+    }
+
+    .progress-fill-gradient {
+      background: linear-gradient(270deg, #1b4d3e 0%, #2d6f56 35%, #d6a432 80%, #f5d26a 100%);
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pin-transition {
+      transition: right 1.1s cubic-bezier(0.22, 1, 0.36, 1), left 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bg-blob {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .floating-coin {
+      animation: floatCoin 4.5s ease-in-out infinite;
+    }
+    .floating-coin-delayed {
+      animation: floatCoin 5.5s ease-in-out 1.2s infinite;
+    }
+    @keyframes floatCoin {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(8deg); }
+    }
+
+    .sparkle {
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+    .sparkle-delayed {
+      animation: twinkle 3.2s ease-in-out 1s infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen px-4 py-6 sm:py-10">
+
+  <!-- Decorative Organic Background Shapes -->
+  <div class="bg-blob w-96 h-96 -top-24 -right-24 bg-[#cbe4d5]/55 blur-2xl"></div>
+  <div class="bg-blob w-[28rem] h-[28rem] -bottom-32 -left-24 bg-[#c5e0d0]/60 blur-2xl"></div>
+  <div class="bg-blob w-72 h-72 top-1/3 left-1/4 bg-white/40 blur-3xl"></div>
+
+  <!-- Subtle Floating Coins & Confetti SVG Overlay -->
+  <svg class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-85" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <path d="M-40 120C140 150 220 30 340 80" stroke="#d4af37" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round"/>
+    <path d="M900 40C980 120 1120 90 1240 160" stroke="#d4af37" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round"/>
+    <path d="M-20 680C120 620 260 760 420 710" stroke="#1b4d3e" stroke-width="1.5" stroke-opacity="0.1" stroke-linecap="round"/>
+
+    <g class="floating-coin" transform="translate(1050, 140) rotate(-18)">
+      <ellipse cx="0" cy="0" rx="22" ry="15" fill="url(#coinGrad)" stroke="#1b4d3e" stroke-width="1.5"/>
+      <ellipse cx="0" cy="0" rx="15" ry="10" stroke="#a67617" stroke-width="1"/>
+    </g>
+    <g class="floating-coin-delayed" transform="translate(130, 175) rotate(22)">
+      <ellipse cx="0" cy="0" rx="16" ry="11" fill="url(#coinGrad)" stroke="#1b4d3e" stroke-width="1.5"/>
+    </g>
+    <rect x="260" y="95" width="12" height="6" rx="3" transform="rotate(35 260 95)" fill="#e6b83e" opacity="0.65"/>
+    <rect x="920" y="190" width="14" height="6" rx="3" transform="rotate(-25 920 190)" fill="#7ab396" opacity="0.6"/>
+    <rect x="190" y="340" width="10" height="5" rx="2" transform="rotate(15 190 340)" fill="#e6b83e" opacity="0.5"/>
+    <rect x="990" y="420" width="11" height="5" rx="2" transform="rotate(-40 990 420)" fill="#7ab396" opacity="0.5"/>
+    <path class="sparkle" d="M360 70L364 82L376 86L364 90L360 102L356 90L344 86L356 82L360 70Z" fill="#f0c850"/>
+    <path class="sparkle-delayed" d="M840 110L843 119L852 122L843 125L840 134L837 125L828 122L837 119L840 110Z" fill="#f0c850"/>
+    <path class="sparkle" d="M1080 510L1083 518L1091 521L1083 524L1080 532L1077 524L1069 521L1077 518L1080 510Z" fill="#e6b83e"/>
+    <defs>
+      <linearGradient id="coinGrad" x1="-22" y1="-15" x2="22" y2="15" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#fae084"/>
+        <stop offset="0.5" stop-color="#e6b83e"/>
+        <stop offset="1" stop-color="#c89226"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Main Poster Container -->
+  <main class="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- 1. Top Header -->
+    <header class="mb-2 sm:mb-4 relative">
+      <div class="inline-flex items-center justify-center gap-2 sm:gap-4">
+        <svg class="w-5 h-5 sm:w-7 sm:h-7 text-[#e6b83e] sparkle" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+        </svg>
+        <h1 class="text-5xl sm:text-7xl font-black tracking-tight text-[#1b4d3e] drop-shadow-[0_2px_0_rgba(255,255,255,0.85)]">
+          الحمد لله
+        </h1>
+        <svg class="w-5 h-5 sm:w-7 sm:h-7 text-[#e6b83e] sparkle-delayed" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+        </svg>
+      </div>
+      <p class="mt-2 sm:mt-3 text-2xl sm:text-4xl font-extrabold text-[#1b4d3e]">
+        بمساعدتكم وصلنا إلى
+      </p>
+    </header>
+
+    <!-- 2. Hero Amount Display -->
+    <section class="w-full my-2 sm:my-4 flex flex-col items-center">
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+        <div class="w-16 h-16 sm:w-24 sm:h-24 flex-shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-sm">
+            <path d="M60 58C60 58 40 44 40 29C40 21.5 45.8 16 52.8 16C56.8 16 59 18 60 20.5C61 18 63.2 16 67.2 16C74.2 16 80 21.5 80 29C80 44 60 58 60 58Z" fill="url(#heartGold)" stroke="#1b4d3e" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M51 24C48 25 46 28 46 31" stroke="#fff7cc" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+            <path d="M98 46C96 42 91 42 89 46L82 64C78 72 72 78 65 82L65 98C78 96 90 88 96 74L102 56C103 52 101 48 98 46Z" fill="#f7e2c6" stroke="#1b4d3e" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M84 62L75 74" stroke="#1b4d3e" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M22 46C24 42 29 42 31 46L38 64C42 72 48 78 55 82L55 98C42 96 30 88 24 74L18 56C17 52 19 48 22 46Z" fill="#f7e2c6" stroke="#1b4d3e" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M36 62L45 74" stroke="#1b4d3e" stroke-width="2.2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="heartGold" x1="40" y1="16" x2="80" y2="58" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fae084"/>
+                <stop offset="0.55" stop-color="#e6b83e"/>
+                <stop offset="1" stop-color="#c89226"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="flex items-baseline gap-2 sm:gap-3" dir="rtl">
+          <span id="heroAmount" class="gold-hero-text text-6xl sm:text-8xl md:text-[6.5rem] font-black tabular-nums tracking-tight">
+            10,000
+          </span>
+          <span class="text-3xl sm:text-5xl font-black text-[#1b4d3e] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)]">
+            ج.م
+          </span>
+        </div>
+      </div>
+
+      <p class="mt-1 sm:mt-2 text-base sm:text-xl font-bold text-[#1b4d3e]/90">
+        تم جمعها بفضل الله
+      </p>
+    </section>
+
+    <!-- 3. Interactive Progress Bar Section -->
+    <section class="w-full max-w-2xl mx-auto mt-10 sm:mt-14 mb-6 sm:mb-8 px-1 sm:px-2">
+      <div class="flex items-center justify-between mb-2 px-1">
+        <div class="text-sm sm:text-lg font-extrabold text-[#1b4d3e]">
+          الهدف: <span id="targetTopLabel">100,000</span> ج.م
+        </div>
+        <div id="liveBadge" class="inline-flex items-center gap-1.5 text-xs font-bold bg-white/75 text-[#1b4d3e] px-2.5 py-1 rounded-full border border-[#1b4d3e]/15 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          مباشر
+        </div>
+      </div>
+
+      <div class="relative pt-14 sm:pt-16 pb-2">
+        <div id="floatingPin" class="pin-transition absolute top-0 flex flex-col items-center z-20" style="right: 10%; transform: translateX(50%);">
+          <div class="bg-gradient-to-l from-[#e6b83e] via-[#f2cf66] to-[#e6b83e] text-[#1b4d3e] font-extrabold text-xs sm:text-sm px-3 sm:px-4 py-1.5 rounded-full shadow-md border-2 border-white whitespace-nowrap">
+            وصلنا: <span id="pinAmount">10,000</span> ج.م (<span id="pinPercent">10</span>%)
+          </div>
+          <svg class="w-8 h-9 -mt-1 drop-shadow-md" viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 40C18 40 33 26.5 33 15.5C33 7.49 26.28 1 18 1C9.72 1 3 7.49 3 15.5C3 26.5 18 40 18 40Z" fill="#e6b83e" stroke="#1b4d3e" stroke-width="2"/>
+            <circle cx="18" cy="15.5" r="9.5" fill="#d9efe2" stroke="#ffffff" stroke-width="2"/>
+            <path d="M18 20C18 20 12.5 16.5 12.5 13.3C12.5 11.6 13.9 10.3 15.5 10.3C16.6 10.3 17.5 10.9 18 11.7C18.5 10.9 19.4 10.3 20.5 10.3C22.1 10.3 23.5 11.6 23.5 13.3C23.5 16.5 18 20 18 20Z" fill="#6b9f68"/>
+          </svg>
+        </div>
+
+        <div class="w-full h-11 sm:h-12 bg-white/65 rounded-full p-1.5 border-2 border-[#c89226]/70 shadow-inner relative overflow-hidden">
+          <div id="progressFill" class="progress-fill-gradient h-full rounded-full relative flex items-center justify-between px-2.5 sm:px-3.5" style="width: 10%; min-width: 68px;">
+            <span id="barPercentText" class="text-white font-black text-sm sm:text-base drop-shadow-sm whitespace-nowrap">
+              10%
+            </span>
+            <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white/95 border-2 border-[#e6b83e] shadow-sm flex-shrink-0"></span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between mt-3 px-1 gap-2 flex-wrap">
+          <div class="text-sm sm:text-lg font-extrabold text-[#1b4d3e] text-center mx-auto">
+            وصلنا <span id="summaryCurrent">10,000</span> ج.م من أصل <span id="summaryTarget">100,000</span> ج.م
+          </div>
+          <div class="text-sm sm:text-base font-bold text-[#1b4d3e]/80">
+            0 ج.م
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Bottom Call-to-Action, Donation Box & Circular Badge -->
+    <section class="w-full mt-4 sm:mt-8 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-6 md:gap-4">
+      <div class="flex justify-center md:justify-start order-2 md:order-1">
+        <div class="relative w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center">
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M128 96C140 82 146 64 144 46" stroke="#4d7a59" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="136" cy="54" rx="10" ry="4.5" transform="rotate(-35 136 54)" fill="#78a682"/>
+            <ellipse cx="147" cy="67" rx="11" ry="4.5" transform="rotate(-15 147 67)" fill="#62946d"/>
+            <ellipse cx="140" cy="80" rx="11" ry="4.5" transform="rotate(15 140 80)" fill="#78a682"/>
+            <ellipse cx="128" cy="40" rx="9" ry="4" transform="rotate(-65 128 40)" fill="#62946d"/>
+          </svg>
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-[6px] bg-gradient-to-tr from-[#1b4d3e] via-[#6b9f68] to-[#e6b83e] shadow-lg">
+            <div class="w-full h-full rounded-full bg-[#eef7f1] flex flex-col items-center justify-center text-[#1b4d3e] leading-tight">
+              <span id="badgeAmount" class="text-lg sm:text-xl font-black tabular-nums">10000</span>
+              <span class="text-sm sm:text-base font-extrabold">ج</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center order-1 md:order-2 px-2">
+        <h2 class="text-2xl sm:text-3xl font-black text-[#1b4d3e]">
+          ومكملين للتبرع بمساعدتكم
+        </h2>
+        <p class="mt-1.5 text-lg sm:text-2xl font-extrabold text-[#1b4d3e]/95">
+          ساعدنا نوصل للهدف: <span id="ctaTarget">100,000</span> ج.م
+        </p>
+        <p class="mt-1 text-lg sm:text-2xl font-extrabold text-[#1b4d3e]">
+          شاركونا في الخير
+        </p>
+      </div>
+
+      <div class="flex justify-center md:justify-end order-3">
+        <div class="w-36 sm:w-44 h-auto">
+          <svg viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-sm">
+            <path d="M55 125C35 100 22 72 20 48" stroke="#4d7a59" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="26" cy="58" rx="14" ry="6" transform="rotate(-45 26 58)" fill="#7aa683"/>
+            <ellipse cx="38" cy="76" rx="15" ry="6" transform="rotate(-30 38 76)" fill="#5c8a66"/>
+            <ellipse cx="24" cy="84" rx="13" ry="5.5" transform="rotate(20 24 84)" fill="#7aa683"/>
+            <ellipse cx="48" cy="96" rx="14" ry="6" transform="rotate(-15 48 96)" fill="#6b9675"/>
+            <g class="floating-coin">
+              <circle cx="95" cy="48" r="14" fill="url(#boxCoinGrad)" stroke="#1b4d3e" stroke-width="2.5"/>
+              <circle cx="95" cy="48" r="9" stroke="#a67617" stroke-width="1.2"/>
+            </g>
+            <g class="floating-coin-delayed">
+              <circle cx="136" cy="24" r="13" fill="url(#boxCoinGrad)" stroke="#1b4d3e" stroke-width="2.5"/>
+              <circle cx="136" cy="24" r="8" stroke="#a67617" stroke-width="1.2"/>
+            </g>
+            <g class="floating-coin">
+              <circle cx="115" cy="88" r="18" fill="url(#boxCoinGrad)" stroke="#1b4d3e" stroke-width="2.5"/>
+              <circle cx="115" cy="88" r="12" stroke="#a67617" stroke-width="1.5"/>
+            </g>
+            <polygon points="56,112 100,96 154,112 110,128" fill="#ecd5b4" stroke="#1b4d3e" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="88" y1="112" x2="122" y2="112" stroke="#1b4d3e" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="56,112 110,128 110,170 56,154" fill="#d9c09d" stroke="#1b4d3e" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="110,128 154,112 154,154 110,170" fill="#c7ab84" stroke="#1b4d3e" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M83 148C83 148 75 142 75 137C75 134.5 77 132.5 79.5 132.5C81 132.5 82.2 133.2 83 134.3C83.8 133.2 85 132.5 86.5 132.5C89 132.5 91 134.5 91 137C91 142 83 148 83 148Z" fill="#e6b83e" stroke="#1b4d3e" stroke-width="1.8"/>
+            <defs>
+              <linearGradient id="boxCoinGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#fae084"/>
+                <stop offset="0.55" stop-color="#e6b83e"/>
+                <stop offset="1" stop-color="#c89226"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Discreet Admin Button -->
+  <button id="openAdminBtn" title="لوحة التحكم للمسؤول" class="fixed bottom-4 left-4 z-30 flex items-center gap-2 bg-white/75 hover:bg-white text-[#1b4d3e] px-3.5 py-2.5 rounded-full shadow-md border border-[#1b4d3e]/15 text-xs sm:text-sm font-bold backdrop-blur-sm transition-all hover:scale-105 active:scale-95">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+    </svg>
+    <span class="hidden sm:inline">لوحة التحكم</span>
+  </button>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#13382d]/55 backdrop-blur-sm p-4">
+    <div class="bg-[#f4faf6] w-full max-w-md rounded-3xl shadow-2xl border-2 border-[#c89226]/40 overflow-hidden relative">
+      <div class="bg-[#1b4d3e] text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-[#f7d774]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <h3 class="text-lg font-extrabold">لوحة تحكم المسؤول</h3>
+        </div>
+        <button id="closeAdminBtn" class="text-white/80 hover:text-white p-1 rounded-full transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6">
+        <div id="authLoadingView" class="py-8 text-center text-[#1b4d3e] font-bold hidden">
+          جارٍ التحقق من الصلاحيات...
+        </div>
+
+        <div id="signInView" class="space-y-4">
+          <p class="text-sm text-[#1b4d3e]/85 font-semibold text-center leading-relaxed">
+            التعديل متاح فقط لحساب المسؤول المعتمد.<br/>سجّل الدخول لتحديث إجمالي التبرعات للجميع لحظيًا.
+          </p>
+
+          <button id="googleSignInBtn" class="w-full flex items-center justify-center gap-3 bg-white hover:bg-gray-50 text-[#1b4d3e] font-bold py-3 px-4 rounded-xl border border-gray-200 shadow-sm transition-all">
+            <svg class="w-5 h-5" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            الدخول بحساب Google
+          </button>
+
+          <div class="relative flex py-1 items-center">
+            <div class="flex-grow border-t border-[#1b4d3e]/15"></div>
+            <span class="flex-shrink mx-3 text-xs text-[#1b4d3e]/60 font-bold">أو بالبريد الإلكتروني</span>
+            <div class="flex-grow border-t border-[#1b4d3e]/15"></div>
+          </div>
+
+          <form id="emailAuthForm" class="space-y-3">
+            <input id="adminEmail" type="email" required placeholder="البريد الإلكتروني" class="w-full px-4 py-2.5 rounded-xl border border-[#1b4d3e]/20 bg-white focus:outline-none focus:ring-2 focus:ring-[#e6b83e] text-sm font-semibold" />
+            <input id="adminPassword" type="password" required placeholder="كلمة المرور" class="w-full px-4 py-2.5 rounded-xl border border-[#1b4d3e]/20 bg-white focus:outline-none focus:ring-2 focus:ring-[#e6b83e] text-sm font-semibold" />
+            <button type="submit" class="w-full bg-[#1b4d3e] hover:bg-[#13382d] text-white font-bold py-2.5 rounded-xl transition-colors shadow-sm">
+              تسجيل الدخول
+            </button>
+          </form>
+
+          <p id="authErrorMsg" class="text-xs text-red-600 font-bold text-center hidden"></p>
+        </div>
+
+        <div id="notAdminView" class="hidden text-center space-y-4 py-3">
+          <div class="w-14 h-14 mx-auto rounded-full bg-red-100 text-red-600 flex items-center justify-center">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h4 class="text-lg font-extrabold text-[#1b4d3e]">غير مصرح بالتعديل</h4>
+          <p class="text-sm text-[#1b4d3e]/80 font-semibold leading-relaxed">
+            هذا الحساب ليس المسؤول المعتمد لتعديل أرقام الحملة.<br/>
+            <span id="signedInUserInfo" class="text-xs font-mono text-[#1b4d3e]/70 break-all block mt-2"></span>
+          </p>
+          <button id="signOutNonAdminBtn" class="bg-[#1b4d3e] hover:bg-[#13382d] text-white font-bold px-6 py-2.5 rounded-xl text-sm">
+            تسجيل الخروج
+          </button>
+        </div>
+
+        <div id="adminEditView" class="hidden space-y-5">
+          <div class="flex items-center justify-between bg-[#e4f2ea] px-3.5 py-2 rounded-xl text-xs font-bold text-[#1b4d3e]">
+            <span>مرحبًا أيها المسؤول</span>
+            <button id="signOutAdminBtn" class="text-red-700 hover:underline">خروج</button>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label for="inputAmount" class="block text-sm font-extrabold text-[#1b4d3e] mb-1.5">المبلغ المجمع حاليًا (ج.م)</label>
+              <input id="inputAmount" type="number" min="0" step="1" class="w-full px-4 py-3 rounded-xl border-2 border-[#c89226]/50 bg-white text-xl font-black text-[#1b4d3e] focus:outline-none focus:ring-2 focus:ring-[#e6b83e] tabular-nums" />
+            </div>
+
+            <div>
+              <span class="block text-xs font-bold text-[#1b4d3e]/80 mb-2">إضافة سريعة للمبلغ:</span>
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" data-inc="500" class="quick-inc-btn bg-white hover:bg-[#f7d774]/40 border border-[#c89226]/50 text-[#1b4d3e] font-extrabold text-sm py-2 rounded-xl transition-colors">+500</button>
+                <button type="button" data-inc="1000" class="quick-inc-btn bg-white hover:bg-[#f7d774]/40 border border-[#c89226]/50 text-[#1b4d3e] font-extrabold text-sm py-2 rounded-xl transition-colors">+1000</button>
+                <button type="button" data-inc="2000" class="quick-inc-btn bg-white hover:bg-[#f7d774]/40 border border-[#c89226]/50 text-[#1b4d3e] font-extrabold text-sm py-2 rounded-xl transition-colors">+2000</button>
+                <button type="button" data-inc="5000" class="quick-inc-btn bg-white hover:bg-[#f7d774]/40 border border-[#c89226]/50 text-[#1b4d3e] font-extrabold text-sm py-2 rounded-xl transition-colors">+5000</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="inputTarget" class="block text-sm font-extrabold text-[#1b4d3e] mb-1.5">الهدف المطلوب (ج.م)</label>
+              <input id="inputTarget" type="number" min="1" step="1" class="w-full px-4 py-2.5 rounded-xl border border-[#1b4d3e]/25 bg-white text-lg font-extrabold text-[#1b4d3e] focus:outline-none focus:ring-2 focus:ring-[#e6b83e] tabular-nums" />
+            </div>
+          </div>
+
+          <button id="saveChangesBtn" class="w-full bg-gradient-to-l from-[#1b4d3e] to-[#266954] hover:from-[#13382d] hover:to-[#1b4d3e] text-white font-black text-base py-3.5 rounded-xl shadow-lg transition-all active:scale-[0.98]">
+            حفظ وتحديث الرقم للجميع
+          </button>
+
+          <p id="saveStatusMsg" class="text-xs font-bold text-center hidden"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2 bg-[#1b4d3e] text-white px-5 py-3 rounded-full shadow-xl border border-[#f7d774]/50 font-bold text-sm">
+    <svg class="w-5 h-5 text-[#f7d774]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+    </svg>
+    <span id="toastText">تم التحديث بنجاح!</span>
+  </div>
+
+  <!-- Firebase & Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB9861l-bkb2NQIiffE3kvrYuVASltieTI",
+      authDomain: "donation-tracker-1b3a1.firebaseapp.com",
+      projectId: "donation-tracker-1b3a1",
+      storageBucket: "donation-tracker-1b3a1.firebasestorage.app",
+      messagingSenderId: "473067219766",
+      appId: "1:473067219766:web:70988f4d371badcf946197",
+      measurementId: "G-P84HW3EW4X"
+    };
+
+    const ADMIN_UID = "QVjgI2dLQbYcqniH3vpxKkihgTv2";
+
+    let currentAmount = 10000;
+    let currentTarget = 100000;
+    let displayedAmount = 10000;
+    let activeUser = null;
+
+    const heroAmountEl = document.getElementById('heroAmount');
+    const targetTopLabelEl = document.getElementById('targetTopLabel');
+    const pinAmountEl = document.getElementById('pinAmount');
+    const pinPercentEl = document.getElementById('pinPercent');
+    const floatingPinEl = document.getElementById('floatingPin');
+    const progressFillEl = document.getElementById('progressFill');
+    const barPercentTextEl = document.getElementById('barPercentText');
+    const summaryCurrentEl = document.getElementById('summaryCurrent');
+    const summaryTargetEl = document.getElementById('summaryTarget');
+    const ctaTargetEl = document.getElementById('ctaTarget');
+    const badgeAmountEl = document.getElementById('badgeAmount');
+
+    const openAdminBtn = document.getElementById('openAdminBtn');
+    const closeAdminBtn = document.getElementById('closeAdminBtn');
+    const adminModal = document.getElementById('adminModal');
+    const authLoadingView = document.getElementById('authLoadingView');
+    const signInView = document.getElementById('signInView');
+    const notAdminView = document.getElementById('notAdminView');
+    const adminEditView = document.getElementById('adminEditView');
+    const signedInUserInfo = document.getElementById('signedInUserInfo');
+    const googleSignInBtn = document.getElementById('googleSignInBtn');
+    const emailAuthForm = document.getElementById('emailAuthForm');
+    const authErrorMsg = document.getElementById('authErrorMsg');
+    const signOutNonAdminBtn = document.getElementById('signOutNonAdminBtn');
+    const signOutAdminBtn = document.getElementById('signOutAdminBtn');
+    const inputAmount = document.getElementById('inputAmount');
+    const inputTarget = document.getElementById('inputTarget');
+    const saveChangesBtn = document.getElementById('saveChangesBtn');
+    const saveStatusMsg = document.getElementById('saveStatusMsg');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+
+    const formatNum = (n) => Math.round(Number(n) || 0).toLocaleString('en-US');
+
+    function animateNumber(from, to, duration = 900) {
+      const startTime = performance.now();
+      function frame(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const val = from + (to - from) * eased;
+        heroAmountEl.textContent = formatNum(val);
+        badgeAmountEl.textContent = Math.round(val).toString();
+        if (progress < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          displayedAmount = to;
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function renderCampaign(amount, target) {
+      const safeAmount = Math.max(0, Number(amount) || 0);
+      const safeTarget = Math.max(1, Number(target) || 100000);
+      const pct = Math.min(100, Math.max(0, Math.round((safeAmount / safeTarget) * 100)));
+
+      animateNumber(displayedAmount, safeAmount);
+
+      targetTopLabelEl.textContent = formatNum(safeTarget);
+      pinAmountEl.textContent = formatNum(safeAmount);
+      pinPercentEl.textContent = pct;
+      barPercentTextEl.textContent = `${pct}%`;
+      summaryCurrentEl.textContent = formatNum(safeAmount);
+      summaryTargetEl.textContent = formatNum(safeTarget);
+      ctaTargetEl.textContent = formatNum(safeTarget);
+
+      progressFillEl.style.width = `${Math.max(pct, 6)}%`;
+      const clampedPinRight = Math.min(86, Math.max(14, pct));
+      floatingPinEl.style.right = `${clampedPinRight}%`;
+
+      if (document.activeElement !== inputAmount) inputAmount.value = safeAmount;
+      if (document.activeElement !== inputTarget) inputTarget.value = safeTarget;
+
+      currentAmount = safeAmount;
+      currentTarget = safeTarget;
+    }
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    function setModalView(view) {
+      authLoadingView.classList.add('hidden');
+      signInView.classList.add('hidden');
+      notAdminView.classList.add('hidden');
+      adminEditView.classList.add('hidden');
+      if (view === 'loading') authLoadingView.classList.remove('hidden');
+      if (view === 'signin') signInView.classList.remove('hidden');
+      if (view === 'notadmin') notAdminView.classList.remove('hidden');
+      if (view === 'edit') adminEditView.classList.remove('hidden');
+    }
+
+    function updateAdminViewState() {
+      if (!activeUser) {
+        setModalView('signin');
+        return;
+      }
+      if (activeUser.uid === ADMIN_UID) {
+        setModalView('edit');
+      } else {
+        signedInUserInfo.textContent = `UID: ${activeUser.uid}`;
+        setModalView('notadmin');
+      }
+    }
+
+    openAdminBtn.addEventListener('click', () => {
+      adminModal.classList.remove('hidden');
+      adminModal.classList.add('flex');
+      authErrorMsg.classList.add('hidden');
+      saveStatusMsg.classList.add('hidden');
+      updateAdminViewState();
+    });
+
+    closeAdminBtn.addEventListener('click', () => {
+      adminModal.classList.add('hidden');
+      adminModal.classList.remove('flex');
+    });
+
+    adminModal.addEventListener('click', (e) => {
+      if (e.target === adminModal) {
+        adminModal.classList.add('hidden');
+        adminModal.classList.remove('flex');
+      }
+    });
+
+    document.querySelectorAll('.quick-inc-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const inc = Number(btn.dataset.inc) || 0;
+        const val = Number(inputAmount.value) || 0;
+        inputAmount.value = val + inc;
+      });
+    });
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const campaignDocRef = doc(db, 'campaigns', 'charity-tracker');
+
+    onSnapshot(campaignDocRef, (snapshot) => {
+      if (snapshot.exists()) {
+        const data = snapshot.data();
+        renderCampaign(data.collected ?? 10000, data.target ?? 100000);
+      } else {
+        renderCampaign(currentAmount, currentTarget);
+      }
+    }, (error) => {
+      console.error('Firestore listener error:', error);
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      activeUser = user;
+      if (!adminModal.classList.contains('hidden')) {
+        updateAdminViewState();
+      }
+    });
+
+    googleSignInBtn.addEventListener('click', async () => {
+      authErrorMsg.classList.add('hidden');
+      setModalView('loading');
+      try {
+        const provider = new GoogleAuthProvider();
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        console.error(err);
+        setModalView('signin');
+        authErrorMsg.textContent = 'تعذر تسجيل الدخول بحساب Google. حاول مرة أخرى.';
+        authErrorMsg.classList.remove('hidden');
+      }
+    });
+
+    emailAuthForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      authErrorMsg.classList.add('hidden');
+      const email = document.getElementById('adminEmail').value.trim();
+      const pass = document.getElementById('adminPassword').value;
+      setModalView('loading');
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        console.error(err);
+        setModalView('signin');
+        authErrorMsg.textContent = 'بيانات الدخول غير صحيحة.';
+        authErrorMsg.classList.remove('hidden');
+      }
+    });
+
+    const handleSignOut = async () => {
+      await signOut(auth);
+      setModalView('signin');
+    };
+    signOutNonAdminBtn.addEventListener('click', handleSignOut);
+    signOutAdminBtn.addEventListener('click', handleSignOut);
+
+    saveChangesBtn.addEventListener('click', async () => {
+      if (!activeUser || activeUser.uid !== ADMIN_UID) {
+        saveStatusMsg.textContent = 'غير مصرح لهذا الحساب بالتعديل.';
+        saveStatusMsg.className = 'text-xs font-bold text-center text-red-600';
+        saveStatusMsg.classList.remove('hidden');
+        return;
+      }
+
+      const newAmount = Math.max(0, Number(inputAmount.value) || 0);
+      const newTarget = Math.max(1, Number(inputTarget.value) || 100000);
+
+      saveStatusMsg.classList.add('hidden');
+      saveChangesBtn.disabled = true;
+      saveChangesBtn.textContent = 'جارٍ الحفظ...';
+
+      try {
+        await setDoc(campaignDocRef, {
+          collected: newAmount,
+          target: newTarget,
+          adminUid: ADMIN_UID,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+
+        showToast('تم حفظ وتحديث الرقم للجميع بنجاح!');
+        saveStatusMsg.textContent = 'تم الحفظ والتحديث الفوري!';
+        saveStatusMsg.className = 'text-xs font-bold text-center text-emerald-700';
+        saveStatusMsg.classList.remove('hidden');
+      } catch (err) {
+        console.error(err);
+        saveStatusMsg.textContent = 'حدث خطأ أثناء الحفظ. تأكد من قواعد Firestore.';
+        saveStatusMsg.className = 'text-xs font-bold text-center text-red-600';
+        saveStatusMsg.classList.remove('hidden');
+      } finally {
+        saveChangesBtn.disabled = false;
+        saveChangesBtn.textContent = 'حفظ وتحديث الرقم للجميع';
+      }
+    });
+  </script>
+</body>
+</html>
